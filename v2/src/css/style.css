@@ -1,0 +1,138 @@
+/* KaroTradz website styles. Source file: run `npm run build` to compile to assets/css/style.css */
+@import 'animate.css/source/_vars.css';
+@import 'animate.css/source/_base.css';
+@import 'animate.css/source/fading_entrances/fadeIn.css';
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url('../fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url('../fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: Poppins; font-weight: 800; font-display: swap; src: url('../fonts/poppins-latin-800-normal.woff2') format('woff2'); }
+  /* Arial resized to Poppins' width, so text does not jump when the font loads */
+  @font-face { font-family: 'Poppins Fallback'; src: local('Arial'); size-adjust: 112%; ascent-override: 94%; descent-override: 31%; line-gap-override: 9%; }
+
+  html { @apply scroll-pt-24 scroll-smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-base text-ink-body antialiased; }
+  h1, h2, h3 { @apply text-ink; text-wrap: balance; }
+  h1 { @apply text-display font-extrabold tracking-tightest; }
+  h2 { @apply text-heading font-bold tracking-heading; }
+  h3 { @apply text-card font-bold; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent-text; }
+  .on-dark :focus-visible { @apply outline-accent; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  /* Layout */
+  .container-page { @apply mx-auto w-full max-w-page px-4 md:px-8; }
+  .section { @apply py-14 md:py-20 lg:py-24; }
+  .card { @apply rounded-lg border border-line bg-white p-6; }
+  .card-link { @apply flex h-full flex-col rounded-lg border border-line bg-white text-ink-body no-underline transition-colors duration-150 hover:border-ink; }
+  .card-link:hover h3 { @apply text-accent-text; }
+
+  /* Text */
+  .eyebrow { @apply text-caption font-bold tracking-eyebrow text-accent-text; }
+  .tag { @apply text-caption font-bold tracking-eyebrow text-ink-muted; }
+  .text-link { @apply font-semibold text-accent-text underline-offset-4 hover:underline; }
+  .more { @apply inline-flex items-center gap-2 text-sm font-semibold text-accent-text; }
+  .icon { @apply h-5 w-5 shrink-0; }
+
+  /* Buttons */
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-transparent px-6 py-2.5 text-center text-label font-bold uppercase tracking-button no-underline transition-colors duration-150; }
+  .btn-primary { @apply bg-accent text-ink hover:bg-ink hover:text-white; }
+  .btn-dark { @apply bg-ink text-white hover:bg-accent hover:text-ink; }
+  .btn-outline { @apply border-ink text-ink hover:bg-ink hover:text-white; }
+  .on-dark .btn-primary { @apply hover:bg-white hover:text-ink; }
+
+  /* Segmented control */
+  .segment { @apply grid grid-cols-2 gap-1 rounded-full border border-line bg-surface-track p-1; }
+  .segment-btn { @apply min-h-11 rounded-full px-3 text-label font-semibold text-ink-muted transition-colors duration-150 hover:text-ink; }
+  .segment-btn[aria-pressed='true'] { @apply bg-ink text-white; }
+
+  /* Forms */
+  .field { @apply flex min-w-0 flex-col gap-2; }
+  .field-label { @apply text-label font-semibold text-ink; }
+  .field-caps { @apply text-caption font-semibold tracking-wide text-ink; }
+  .input { @apply block min-h-12 w-full rounded-md border border-line-control bg-white px-4 py-3 text-base leading-snug text-ink placeholder:text-ink-muted placeholder:opacity-100; }
+  .input:focus { @apply border-accent-text outline outline-2 outline-offset-0 outline-accent-text; }
+  .input[aria-invalid='true'] { @apply border-danger; box-shadow: inset 0 0 0 1px theme('colors.danger'); }
+  select.input { @apply appearance-none bg-no-repeat pr-11; background-image: url('../images/chevron-down.svg'); background-position: right 0.875rem center; background-size: 1.25rem; }
+  .field-error { @apply text-caption font-semibold text-danger; }
+  .form-status { @apply rounded-md border border-line bg-surface-alt p-4 text-sm text-ink; }
+  .form-status:empty { @apply hidden; }
+
+  /* Photo slots: replace with <img> when photos are ready */
+  .photo-slot { @apply flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-surface-track text-sm text-ink-muted; }
+
+  /* Header */
+  .nav-link { @apply inline-flex min-h-12 items-center gap-1 text-base font-semibold text-ink-body no-underline hover:text-ink lg:min-h-11 lg:text-sm; }
+  .nav-link[aria-current] { @apply text-ink underline decoration-accent decoration-2 underline-offset-8; }
+
+  /* Cost lines */
+  .cost-line { @apply flex justify-between gap-4 border-b border-line py-3.5 text-ink; }
+  .cost-line dd { @apply font-semibold tabular-nums; }
+  .on-dark .cost-line { @apply border-line-dark text-white; }
+
+  /* Footer */
+  .footer-list { @apply text-sm text-night-body; }
+  .footer-list li { @apply flex min-h-8 items-center; }
+  .footer-list a { @apply inline-flex min-h-8 items-center text-night-body underline-offset-4 hover:text-white hover:underline; }
+}
+
+/* Header button sits in the header on laptops and in a fixed bottom bar on phones and tablets */
+@media (max-width: 1023.98px) {
+  body > footer { padding-bottom: 4.5rem; }
+  html { scroll-padding-bottom: 5.5rem; }
+  .action-bar { @apply fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 py-3 shadow-float transition-transform duration-150; }
+  .action-bar .btn { @apply w-full bg-accent text-ink; }
+  .action-bar.is-hidden { visibility: hidden; transform: translateY(100%); }
+  .site-nav:not(.is-open) { display: none; }
+}
+
+/* Without JavaScript the menu and bottom button are always shown */
+@media (scripting: none) {
+  .site-nav.site-nav { display: block; }
+  .menu-button { display: none; }
+  .action-bar.is-hidden { visibility: visible; transform: none; }
+}
+
+/* Carousel. Before Owl starts (or without JavaScript) the slides are a plain swipeable row of the same size. */
+.carousel { --slides: 1; --gap: 16px; }
+@media (min-width: 640px) { .carousel { --slides: 2; --gap: 24px; } }
+@media (min-width: 1024px) { .carousel { --slides: 3; } .carousel-4 { --slides: 4; } }
+.carousel:not(.owl-loaded) { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; }
+.carousel:not(.owl-loaded) > * { flex: 0 0 calc((100% - var(--gap) * (var(--slides) - 1)) / var(--slides)); scroll-snap-align: start; }
+/* Owl Carousel 2.3.4 core rules (video, lazy-load and auto-height parts left out: not used here) */
+.owl-carousel { position: relative; width: 100%; -webkit-tap-highlight-color: transparent; }
+.owl-carousel .owl-stage { position: relative; touch-action: pan-y; }
+.owl-carousel .owl-stage-outer { position: relative; overflow: hidden; }
+.owl-carousel .owl-item { position: relative; min-height: 1px; }
+.owl-carousel.owl-drag .owl-item { user-select: none; }
+.carousel .owl-stage { display: flex; }
+.carousel .owl-item { display: flex; float: none; flex: none; }
+.carousel .owl-item > * { width: 100%; }
+.carousel .owl-stage-outer { margin: -4px; padding: 4px; }
+.carousel-controls { @apply mt-6 flex min-h-11 items-center justify-between gap-4; }
+.carousel-controls:has(.owl-nav.disabled):has(.owl-dots.disabled) { display: none; }
+.owl-nav { @apply flex gap-3; }
+.owl-nav button { @apply flex h-11 w-11 items-center justify-center rounded-full border border-line-control text-ink transition-colors duration-150 hover:bg-ink hover:text-white; }
+.owl-nav button.disabled { @apply pointer-events-none border-line text-ink-muted; }
+.owl-nav.disabled, .owl-dots.disabled { display: none; }
+.owl-dots { @apply flex; }
+.owl-dot { @apply flex h-11 w-8 items-center justify-center; }
+.owl-dot span { @apply block h-2.5 w-2.5 rounded-full border border-line-control; }
+.owl-dot.active span { @apply w-6 border-ink bg-ink; }
+
+/* Scroll reveal: opacity only, so content stays in the tab order and in page search before it appears */
+.js-reveal .wow { visibility: visible !important; }
+.js-reveal .wow:not(.is-revealed) { opacity: 0; }
+.animated { --animate-duration: 0.6s; }
+@media print { .js-reveal .wow { opacity: 1 !important; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

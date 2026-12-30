@@ -1,0 +1,41 @@
+/** Design tokens from the "KaroTradz Website 2.0" design system. */
+module.exports = {
+  content: ['./*.html', './products/*.html', './markets/*.html', './src/js/main.js'],
+  theme: {
+    screens: { sm: '480px', md: '768px', lg: '1024px', xl: '1440px' },
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      white: '#ffffff',
+      accent: { DEFAULT: '#ff5500', text: '#c24100', tint: '#fffaf7', line: '#ffe0cc', tile: '#ffedd5' },
+      ink: { DEFAULT: '#111111', body: '#555555', muted: '#5f6673' },
+      surface: { alt: '#f9fafb', panel: '#f5f5f5', track: '#f0f1f3' },
+      line: { DEFAULT: '#e5e7eb', control: '#858b96', dark: '#2e2e2e' },
+      night: { card: '#1c1c1c', body: '#d4d4d4', muted: '#a3a3a3' },
+      danger: '#b42318',
+      success: '#065f46',
+    },
+    fontFamily: { sans: ['Poppins', 'Poppins Fallback', 'system-ui', 'sans-serif'] },
+    fontSize: {
+      caption: ['0.75rem', '1.125rem'],
+      label: ['0.8125rem', '1.125rem'],
+      sm: ['0.875rem', '1.375rem'],
+      base: ['1rem', '1.625rem'],
+      card: ['1.125rem', '1.625rem'],
+      lead: ['clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem)', '1.6'],
+      sub: ['1.5rem', '2rem'],
+      heading: ['clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem)', '1.2'],
+      title: ['clamp(2rem, 1.5rem + 2vw, 3rem)', '1.2'],
+      display: ['clamp(2.125rem, 1.5rem + 2.5vw, 3.625rem)', '1.1'],
+      figure: ['clamp(2.75rem, 2rem + 2.5vw, 3.75rem)', '1'],
+    },
+    borderRadius: { none: '0', sm: '4px', md: '12px', lg: '16px', xl: '32px', full: '999px' },
+    boxShadow: { float: '0 8px 24px #1111111f', none: 'none' },
+    extend: {
+      maxWidth: { page: '80rem', copy: '75ch' },
+      letterSpacing: { tightest: '-0.05em', heading: '-0.025em', eyebrow: '0.12em', button: '0.06em' },
+      spacing: { 18: '4.5rem', 28: '7rem' },
+    },
+  },
+  plugins: [],
+};
